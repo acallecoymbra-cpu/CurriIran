@@ -2,7 +2,9 @@ import { defineConfig } from "vite";
 import path from "path"
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ command }) => ({
+  // GitHub Pages sirve la web en /CurriIran/; en local sigue en la raíz.
+  base: command === "build" ? "/CurriIran/" : "/",
   server: {
     host: "localhost",
     port: 5173,

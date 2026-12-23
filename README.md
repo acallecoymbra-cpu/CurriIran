@@ -10,6 +10,10 @@ npm run dev      # servidor local en http://localhost:5173
 npm run build    # versión de producción en dist/
 ```
 
+## Publicación
+
+Cada cambio en `main` se publica solo en https://acallecoymbra-cpu.github.io/CurriIran/ (ver `.github/workflows/pages.yml`).
+
 ## Dónde editar
 
 - Todos los textos y datos: `src/data/cv.ts`

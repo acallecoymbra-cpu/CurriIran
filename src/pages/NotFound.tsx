@@ -13,7 +13,7 @@ const NotFound = () => {
       <div className="text-center">
         <h1 className="mb-4 text-4xl font-bold">404</h1>
         <p className="mb-4 text-xl text-muted-foreground">Página no encontrada</p>
-        <a href="/" className="text-primary underline">
+        <a href={import.meta.env.BASE_URL} className="text-primary underline">
           Volver al inicio
         </a>
       </div>
