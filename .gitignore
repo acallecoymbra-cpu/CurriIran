@@ -5,3 +5,8 @@ dist/
 .DS_Store
 .env
 .env.*
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/hook.cache.json
+.impeccable/config.local.json

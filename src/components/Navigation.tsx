@@ -1,92 +1,46 @@
-import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { useState } from "react";
 import { cv } from "@/data/cv";
 
 const navItems = [
-  { label: "Inicio", href: "#home" },
-  { label: "Sobre mí", href: "#about" },
-  { label: "Experiencia", href: "#experience" },
-  { label: "Formación", href: "#education" },
-  { label: "Conocimientos", href: "#skills" },
-  { label: "Contacto", href: "#contact" },
+  { label: "Conocimientos", href: "#conocimientos" },
+  { label: "Sobre mí", href: "#sobre-mi" },
+  { label: "Experiencia", href: "#experiencia" },
+  { label: "Contacto", href: "#contacto" },
 ];
 
 export const Navigation = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const [open, setOpen] = useState(false);
 
   return (
-    <nav 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-background/80 backdrop-blur-xl border-b border-primary/20 shadow-lg shadow-primary/5' 
-          : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <a href="#home" className="text-2xl font-bold gradient-text">
-            {cv.initials}
+    <header className="site-header">
+      <a href="#inicio" className="site-name">
+        {cv.firstName} {cv.lastName}
+      </a>
+      <button
+        type="button"
+        className="menu-button"
+        aria-expanded={open}
+        aria-controls="menu"
+        onClick={() => setOpen(!open)}
+      >
+        {open ? "Cerrar" : "Menú"}
+      </button>
+      <nav id="menu" aria-label="Secciones" data-open={open}>
+        {navItems.map((item) => (
+          <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
+            {item.label}
           </a>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="text-muted-foreground hover:text-primary transition-colors font-medium relative group"
-              >
-                {item.label}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
-              </a>
-            ))}
-          </div>
-
-          {/* Mobile Menu Button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden"
-            aria-label={isMobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
-            aria-expanded={isMobileMenuOpen}
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            {isMobileMenuOpen ? (
-              <X className="h-6 w-6" />
-            ) : (
-              <Menu className="h-6 w-6" />
-            )}
-          </Button>
-        </div>
-
-        {/* Mobile Navigation */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 py-4 space-y-4 border-t border-primary/20 animate-slide-in-up">
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="block text-muted-foreground hover:text-primary transition-colors font-medium py-2"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-        )}
+        ))}
+      </nav>
+      {/* Andarivel: la vagoneta avanza por el cable según el scroll (solo CSS). */}
+      <div className="ropeway" aria-hidden="true">
+        <svg className="bucket" viewBox="0 0 34 30" width="34" height="30">
+          <path d="M9 3.5h16M17 3.5c6 3 6 8 0 10.5M7 18c0-5.5 20-5.5 20 0" fill="none" />
+          <circle cx="10" cy="3" r="2.2" />
+          <circle cx="24" cy="3" r="2.2" />
+          <path d="M5 18h24l-3 9H8z" />
+        </svg>
       </div>
-    </nav>
+    </header>
   );
 };

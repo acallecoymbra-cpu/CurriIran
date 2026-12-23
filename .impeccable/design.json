@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T04:22:09.249Z",
+  "title": "Design System: CV web de Rob Iran",
+  "extensions": {
+    "colorMeta": {
+      "copper": {
+        "role": "primary",
+        "displayName": "Cobre",
+        "canonical": "#d07a3f",
+        "tonalRamp": [
+          "oklch(15% 0.059 53)",
+          "oklch(26% 0.098 53)",
+          "oklch(38% 0.130 53)",
+          "oklch(49% 0.130 53)",
+          "oklch(61% 0.130 53)",
+          "oklch(72% 0.111 53)",
+          "oklch(84% 0.065 53)",
+          "oklch(95% 0.026 53)"
+        ]
+      },
+      "copper-light": {
+        "role": "primary",
+        "displayName": "Cobre claro",
+        "canonical": "#e29358",
+        "tonalRamp": [
+          "oklch(15% 0.055 56)",
+          "oklch(26% 0.091 56)",
+          "oklch(38% 0.122 56)",
+          "oklch(49% 0.122 56)",
+          "oklch(61% 0.122 56)",
+          "oklch(72% 0.103 56)",
+          "oklch(84% 0.061 56)",
+          "oklch(95% 0.024 56)"
+        ]
+      },
+      "rock": {
+        "role": "secondary",
+        "displayName": "Óxido",
+        "canonical": "#4b211b",
+        "tonalRamp": [
+          "oklch(15% 0.029 30)",
+          "oklch(26% 0.049 30)",
+          "oklch(38% 0.065 30)",
+          "oklch(49% 0.065 30)",
+          "oklch(61% 0.065 30)",
+          "oklch(72% 0.055 30)",
+          "oklch(84% 0.033 30)",
+          "oklch(95% 0.013 30)"
+        ]
+      },
+      "rock-deep": {
+        "role": "secondary",
+        "displayName": "Óxido profundo",
+        "canonical": "#34140f",
+        "tonalRamp": [
+          "oklch(15% 0.024 31)",
+          "oklch(26% 0.040 31)",
+          "oklch(38% 0.053 31)",
+          "oklch(49% 0.053 31)",
+          "oklch(61% 0.053 31)",
+          "oklch(72% 0.045 31)",
+          "oklch(84% 0.026 31)",
+          "oklch(95% 0.011 31)"
+        ]
+      },
+      "patina": {
+        "role": "tertiary",
+        "displayName": "Pátina",
+        "canonical": "#1f6a5e",
+        "tonalRamp": [
+          "oklch(15% 0.034 180)",
+          "oklch(26% 0.056 180)",
+          "oklch(38% 0.075 180)",
+          "oklch(49% 0.075 180)",
+          "oklch(61% 0.075 180)",
+          "oklch(72% 0.063 180)",
+          "oklch(84% 0.037 180)",
+          "oklch(95% 0.015 180)"
+        ]
+      },
+      "patina-pale": {
+        "role": "tertiary",
+        "displayName": "Pátina pálida",
+        "canonical": "#b9d6cc",
+        "tonalRamp": [
+          "oklch(15% 0.015 173)",
+          "oklch(26% 0.025 173)",
+          "oklch(38% 0.034 173)",
+          "oklch(49% 0.034 173)",
+          "oklch(61% 0.034 173)",
+          "oklch(72% 0.029 173)",
+          "oklch(84% 0.017 173)",
+          "oklch(95% 0.007 173)"
+        ]
+      },
+      "salt": {
+        "role": "neutral",
+        "displayName": "Blanco de salar",
+        "canonical": "#f1f3f2",
+        "tonalRamp": [
+          "oklch(15% 0.001 165)",
+          "oklch(26% 0.002 165)",
+          "oklch(38% 0.003 165)",
+          "oklch(49% 0.003 165)",
+          "oklch(61% 0.003 165)",
+          "oklch(72% 0.002 165)",
+          "oklch(84% 0.001 165)",
+          "oklch(95% 0.001 165)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#1d1513",
+        "tonalRamp": [
+          "oklch(15% 0.006 34)",
+          "oklch(26% 0.010 34)",
+          "oklch(38% 0.014 34)",
+          "oklch(49% 0.014 34)",
+          "oklch(61% 0.014 34)",
+          "oklch(72% 0.012 34)",
+          "oklch(84% 0.007 34)",
+          "oklch(95% 0.003 34)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Tinta suave",
+        "canonical": "#55474a",
+        "tonalRamp": [
+          "oklch(15% 0.009 3)",
+          "oklch(26% 0.015 3)",
+          "oklch(38% 0.020 3)",
+          "oklch(49% 0.020 3)",
+          "oklch(61% 0.020 3)",
+          "oklch(72% 0.017 3)",
+          "oklch(84% 0.010 3)",
+          "oklch(95% 0.004 3)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Filete",
+        "canonical": "#c9c9c6",
+        "tonalRamp": [
+          "oklch(15% 0.002 106)",
+          "oklch(26% 0.003 106)",
+          "oklch(38% 0.004 106)",
+          "oklch(49% 0.004 106)",
+          "oklch(61% 0.004 106)",
+          "oklch(72% 0.004 106)",
+          "oklch(84% 0.002 106)",
+          "oklch(95% 0.001 106)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "El nombre en la portada."
+      },
+      "display-compact": {
+        "displayName": "Display compacto",
+        "purpose": "El nombre por debajo de 1024px."
+      },
+      "role": {
+        "displayName": "Cargo",
+        "purpose": "El oficio en la portada."
+      },
+      "role-compact": {
+        "displayName": "Cargo compacto",
+        "purpose": "El oficio por debajo de 1024px."
+      },
+      "contact-link": {
+        "displayName": "Enlace de contacto",
+        "purpose": "Teléfono, correo y ciudad."
+      },
+      "running-list": {
+        "displayName": "Lista corrida",
+        "purpose": "Habilidades blandas en una frase."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Entrada de contacto."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Rótulo de lugar y créditos."
+      },
+      "display-contact": {
+        "displayName": "Display de contacto",
+        "purpose": "Título de cierre sobre óxido."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de sección."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "Frase en primera persona sobre cobre."
+      },
+      "title-large": {
+        "displayName": "Title grande",
+        "purpose": "Términos de la lista de conocimientos."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Puestos, estudios y subtítulos."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto de lectura."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Botones, fechas y valores de datos."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "Pies de foto, nota del formulario y pie."
+      }
+    },
+    "shadows": [
+      {
+        "name": "quiet-stroke",
+        "value": "inset 0 0 0 1.5px var(--patina-pale)",
+        "purpose": "Borde interior del botón discreto; no es elevación."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Pulsación de botones y llegada de la portada."
+      },
+      {
+        "name": "control",
+        "value": "160ms",
+        "purpose": "Transiciones de botones y enlaces de navegación."
+      },
+      {
+        "name": "arrive",
+        "value": "1400ms var(--ease-out)",
+        "purpose": "La foto de portada pasa de escala 1.05 a 1, una vez."
+      },
+      {
+        "name": "travel",
+        "value": "linear both; animation-timeline: scroll(root)",
+        "purpose": "La vagoneta avanza por el cable con el scroll."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón de cobre",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal: llamar o enviar.",
+      "html": "<div class=\"ds-on-rock\"><a class=\"ds-btn-primary\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg>Llamar</a></div>",
+      "css": ".ds-on-rock { padding: 1.5rem; background: var(--rock); } .ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; min-height: 3.25rem; padding: 0 1.375rem; border: 0; border-radius: 2px; font-family: var(--font); font-size: 1.0625rem; font-weight: 650; white-space: nowrap; text-decoration: none; cursor: pointer; transition: transform 160ms var(--ease-out), background-color 160ms ease, box-shadow 160ms ease; } .ds-btn-primary svg { width: 1.25rem; height: 1.25rem; } .ds-btn-primary:focus-visible { outline: 3px solid var(--salt); outline-offset: 3px; } .ds-btn-primary:active { transform: scale(0.97); } @media (prefers-reduced-motion: reduce) { .ds-btn-primary { transition: none; } .ds-btn-primary:active { transform: none; } } .ds-btn-primary { background: var(--copper); color: var(--ink); } @media (hover: hover) and (pointer: fine) { .ds-btn-primary:hover { background: var(--copper-light); } }"
+    },
+    {
+      "name": "Botón discreto",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Acción secundaria sobre óxido: descargar el CV.",
+      "html": "<div class=\"ds-on-rock\"><a class=\"ds-btn-quiet\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"/></svg>Descargar CV</a></div>",
+      "css": ".ds-on-rock { padding: 1.5rem; background: var(--rock); } .ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; min-height: 3.25rem; padding: 0 1.375rem; border: 0; border-radius: 2px; font-family: var(--font); font-size: 1.0625rem; font-weight: 650; white-space: nowrap; text-decoration: none; cursor: pointer; transition: transform 160ms var(--ease-out), background-color 160ms ease, box-shadow 160ms ease; } .ds-btn-quiet svg { width: 1.25rem; height: 1.25rem; } .ds-btn-quiet:focus-visible { outline: 3px solid var(--salt); outline-offset: 3px; } .ds-btn-quiet:active { transform: scale(0.97); } @media (prefers-reduced-motion: reduce) { .ds-btn-quiet { transition: none; } .ds-btn-quiet:active { transform: none; } } .ds-btn-quiet { background: transparent; color: var(--salt); box-shadow: inset 0 0 0 1.5px var(--patina-pale); } @media (hover: hover) and (pointer: fine) { .ds-btn-quiet:hover { background: var(--rock-deep); } }"
+    },
+    {
+      "name": "Campo de formulario",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo salar sin borde sobre óxido, con etiqueta visible.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-name\">Tu nombre</label><input id=\"ds-name\" name=\"name\"></div>",
+      "css": ".ds-field { display: grid; padding: 1.5rem; background: var(--rock); color: var(--salt); font-family: var(--font); font-size: 1.0625rem; line-height: 1.6; } .ds-field label { margin-bottom: 0.5rem; font-weight: 600; } .ds-field input { box-sizing: border-box; width: 100%; padding: 0.875rem 1rem; border: 0; border-radius: 2px; background: var(--salt); color: var(--ink); font: inherit; caret-color: var(--rock); } .ds-field input:focus-visible { outline: 3px solid var(--copper); outline-offset: 3px; }"
+    },
+    {
+      "name": "Cabecera con andarivel",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Barra óxido con enlaces y franja propia para el andarivel.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-site-name\" href=\"#\">Rob Iran</a><nav><a href=\"#\">Conocimientos</a><a href=\"#\">Experiencia</a><a href=\"#\">Contacto</a></nav><div class=\"ds-ropeway\" aria-hidden=\"true\"><svg class=\"ds-bucket\" viewBox=\"0 0 34 30\" width=\"34\" height=\"30\"><path d=\"M9 3.5h16M17 3.5c6 3 6 8 0 10.5M7 18c0-5.5 20-5.5 20 0\" fill=\"none\"/><circle cx=\"10\" cy=\"3\" r=\"2.2\"/><circle cx=\"24\" cy=\"3\" r=\"2.2\"/><path d=\"M5 18h24l-3 9H8z\"/></svg></div></header>",
+      "css": ".ds-header { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 0 var(--gutter); background: var(--rock); color: var(--salt); font-family: var(--font); font-size: 1.0625rem; line-height: 1.6; } .ds-header a { color: inherit; text-decoration: none; } .ds-header .ds-site-name { padding: 1rem 0; font-stretch: 110%; font-weight: 650; } .ds-header nav { display: flex; gap: 2rem; } .ds-header nav a { padding: 0.75rem 0; text-decoration: underline 2px transparent; text-underline-offset: 0.4em; transition: text-decoration-color 160ms ease; } .ds-header nav a:hover { text-decoration-color: var(--copper); } .ds-header a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; } .ds-header .ds-ropeway { width: calc(100% + 2 * var(--gutter)); margin: 0 calc(-1 * var(--gutter)); } .ds-ropeway { position: relative; height: 2.25rem; background: var(--rock); pointer-events: none; } .ds-ropeway::before { content: \"\"; position: absolute; inset: 3px 0 auto; height: 1.5px; background: var(--copper); } .ds-bucket { position: absolute; top: 0; left: 0; transform: translateX(var(--gutter)); fill: var(--salt); stroke: var(--salt); stroke-width: 1.5; stroke-linejoin: round; }"
+    },
+    {
+      "name": "Vagoneta de andarivel",
+      "kind": "custom",
+      "description": "Firma: avanza por el cable según el scroll. Sin soporte o con movimiento reducido queda quieta al inicio.",
+      "html": "<div class=\"ds-ropeway\" aria-hidden=\"true\"><svg class=\"ds-bucket\" viewBox=\"0 0 34 30\" width=\"34\" height=\"30\"><path d=\"M9 3.5h16M17 3.5c6 3 6 8 0 10.5M7 18c0-5.5 20-5.5 20 0\" fill=\"none\"/><circle cx=\"10\" cy=\"3\" r=\"2.2\"/><circle cx=\"24\" cy=\"3\" r=\"2.2\"/><path d=\"M5 18h24l-3 9H8z\"/></svg></div>",
+      "css": ".ds-ropeway { position: relative; height: 2.25rem; background: var(--rock); pointer-events: none; } .ds-ropeway::before { content: \"\"; position: absolute; inset: 3px 0 auto; height: 1.5px; background: var(--copper); } .ds-bucket { position: absolute; top: 0; left: 0; transform: translateX(var(--gutter)); fill: var(--salt); stroke: var(--salt); stroke-width: 1.5; stroke-linejoin: round; } @supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) { .ds-bucket { animation: ds-travel linear both; animation-timeline: scroll(root); } } } @keyframes ds-travel { from { transform: translateX(var(--gutter)); } to { transform: translateX(calc(100vw - var(--gutter) - 50px)); } }"
+    },
+    {
+      "name": "Lista de conocimientos",
+      "kind": "custom",
+      "description": "Filas con filete: término en pátina y descripción en tinta suave.",
+      "html": "<dl class=\"ds-skills\"><div><dt>Computadoras</dt><dd>Arreglos, reparaciones e instalación de equipos</dd></div><div><dt>Sistemas operativos</dt><dd>Instalación, actualización y restauración</dd></div></dl>",
+      "css": ".ds-skills { margin: 0; padding: 1.5rem; background: var(--salt); font-family: var(--font); font-size: 1.0625rem; line-height: 1.6; } .ds-skills > div { display: grid; gap: 0.25rem 2rem; padding: 1.375rem 0; border-top: 1px solid var(--rule); } .ds-skills > div:last-child { border-bottom: 1px solid var(--rule); } .ds-skills dt { color: var(--patina); font-size: clamp(1.375rem, 2vw, 1.75rem); font-stretch: 112%; font-weight: 650; letter-spacing: -0.015em; line-height: 1.2; } .ds-skills dd { margin: 0; color: var(--ink-soft); } @media (min-width: 640px) { .ds-skills > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; } }"
+    },
+    {
+      "name": "Fila de experiencia",
+      "kind": "custom",
+      "description": "Fecha en pátina a la izquierda; puesto, empresa y tareas a la derecha.",
+      "html": "<div class=\"ds-job\"><p class=\"ds-period\">Feb. 2024 – ene. 2025</p><div><h3>Cajero nocturno</h3><p class=\"ds-company\">Surtidor Miraflores</p><p class=\"ds-task\">Manejo de caja y control de ingresos.</p></div></div>",
+      "css": ".ds-job { display: grid; gap: 0.5rem 2rem; padding: 1.75rem 0; border-top: 1px solid var(--rule); background: var(--salt); color: var(--ink); font-family: var(--font); font-size: 1.0625rem; line-height: 1.6; } .ds-job p, .ds-job h3 { margin: 0; } .ds-job .ds-period { color: var(--patina); font-weight: 650; font-variant-numeric: tabular-nums; } .ds-job h3 { font-size: 1.375rem; font-stretch: 108%; font-weight: 650; letter-spacing: -0.01em; line-height: 1.25; } .ds-job .ds-company { font-weight: 600; } .ds-job .ds-task { margin-top: 0.625rem; color: var(--ink-soft); } @media (min-width: 640px) { .ds-job { grid-template-columns: 12.5rem minmax(0, 1fr); } }"
+    },
+    {
+      "name": "Fila de Formación",
+      "kind": "custom",
+      "refersTo": "education-plane",
+      "description": "Plano pátina entero con filas salar.",
+      "html": "<div class=\"ds-education\"><h2>Formación</h2><ul><li><h3>Ingeniería Electrónica</h3><p>Primeros dos semestres, en curso</p></li></ul></div>",
+      "css": ".ds-education { padding: clamp(4.5rem, 9vw, 8.5rem) var(--gutter); background: var(--patina); color: var(--salt); font-family: var(--font); font-size: 1.0625rem; line-height: 1.6; } .ds-education h2 { margin: 0; font-size: clamp(2rem, 3.6vw, 3.25rem); font-stretch: 118%; font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; } .ds-education ul { margin: 2.25rem 0 0; padding: 0; list-style: none; } .ds-education li { padding: 1.75rem 0; border-top: 1px solid rgb(241 243 242 / 0.45); } .ds-education h3 { margin: 0; font-size: 1.375rem; font-stretch: 108%; font-weight: 650; letter-spacing: -0.01em; line-height: 1.25; } .ds-education p { margin: 0.25rem 0 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El cobre de Corocoro",
+    "overview": "El cobre que sale de Corocoro es el mismo metal que lleva la corriente dentro de una computadora. El sistema toma esa verdad como lugar: óxido, cobre, pátina y blanco de salar en planos enteros, junto a fotografía documental del pueblo, la mina y el andarivel. La página se siente situada y humana, con el retrato apoyado sobre el paisaje.\n\nLa densidad es baja y la lectura, directa. Una sola familia tipográfica ancha hace de voz fuerte en los títulos y de voz tranquila en el texto. Los datos se ordenan en filas separadas por filetes finos, como un registro; lo personal se dice en frases.\n\nEl movimiento es escaso y tiene origen en el lugar: una vagoneta recorre el cable de la cabecera según el avance de lectura, y la foto de portada se asienta una vez al cargar.",
+    "keyCharacteristics": [
+      "Planos de color enteros y a sangre.",
+      "Fotografía real de Corocoro, sin marcos ni filtros de color.",
+      "Archivo expandida para títulos; la misma familia en ancho normal para leer.",
+      "Datos en filas con filetes de un píxel.",
+      "Esquinas rectas en fotos y planos; apenas suavizadas en controles.",
+      "La vagoneta en su cable de cobre como firma."
+    ],
+    "rules": [
+      {
+        "name": "La regla del plano entero",
+        "body": "El color llena la sección o la columna completa, hasta sus bordes. No se reparte en tarjetas ni recuadros.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla de la tinta sobre cobre",
+        "body": "Sobre cobre se escribe con tinta, nunca con salar.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla de las dos pátinas",
+        "body": "La pátina se encuentra con el salar, como texto sobre él o como plano debajo de él. La pátina pálida va solo sobre óxido.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla del ancho",
+        "body": "La jerarquía se marca con ancho, peso y tamaño dentro de Archivo. Cuanto más alto el nivel, más ancha la letra; el texto corrido queda en ancho normal.",
+        "section": "typography"
+      },
+      {
+        "name": "La regla de la frase normal",
+        "body": "Títulos, botones y etiquetas se escriben en mayúscula inicial, sin versalitas ni mayúsculas sostenidas.",
+        "section": "typography"
+      },
+      {
+        "name": "La regla del solape",
+        "body": "La profundidad se consigue poniendo una pieza real sobre otra, no con sombras.",
+        "section": "elevation"
+      },
+      {
+        "name": "La regla del velo útil",
+        "body": "Una foto solo se oscurece donde lleva texto encima, y el velo termina antes de tapar el paisaje.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do llenar cada sección o columna con un solo plano de color, o una foto, hasta sus bordes.",
+      "Do usar tinta sobre cobre, y salar sobre óxido o pátina.",
+      "Do ordenar los datos en filas con filete de 1px, y dejar en frase corrida lo que se lee como descripción personal.",
+      "Do usar fotografía real de Corocoro y acreditar autor y licencia en el pie.",
+      "Do mantener la acción principal en cobre, con 3.25rem de altura mínima.",
+      "Do ofrecer una versión quieta de cualquier movimiento, sin que desaparezca la pieza."
+    ],
+    "donts": [
+      "Don't usar brillos, sombras proyectadas ni cuadrículas de tarjetas con iconos: el usuario rechazó que parezca plantilla.",
+      "Don't añadir una segunda familia tipográfica; Archivo cubre todos los niveles con su eje de ancho.",
+      "Don't redondear fotos ni planos; el radio de 2px es solo para controles.",
+      "Don't usar grises fríos o azules como color de interfaz: el usuario rechazó que se sienta frío. El azul del cielo entra por la fotografía.",
+      "Don't poner texto de lectura sobre una foto; allí van solo el nombre, con velo, y el rótulo de lugar, sobre su plano óxido.",
+      "Don't presentar Corocoro como residencia o lugar de trabajo de Rob Iran mientras no sea un dato confirmado."
+    ]
+  }
+}

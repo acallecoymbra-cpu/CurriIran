@@ -2,7 +2,6 @@
 export const cv = {
   firstName: "Rob Iran",
   lastName: "Calle Coymbra",
-  initials: "RC",
   role: "Soporte técnico en computación",
   summary:
     "Estudiante de Ingeniería Electrónica con conocimientos en reparación, instalación y actualización de computadoras, restauración de sistemas operativos y herramientas en la nube.",
@@ -24,6 +23,19 @@ export const cv = {
     "Hábito de lectura",
     "Aprendizaje rápido",
     "Trabajo bajo presión",
+  ],
+  skills: [
+    { title: "Computadoras", description: "Arreglos, reparaciones e instalación de equipos" },
+    { title: "Sistemas operativos", description: "Instalación, actualización y restauración" },
+    { title: "Aplicaciones", description: "Instalación y actualización de programas" },
+    { title: "Servicios de Microsoft", description: "Instalación de Word, Excel, PowerPoint y Outlook" },
+    { title: "Trabajo en la nube", description: "OneDrive y Google Drive" },
+    { title: "Compras por internet", description: "Uso de aplicaciones como Takenos y Airtm" },
+  ],
+  education: [
+    { title: "Ingeniería Electrónica", detail: "Primeros dos semestres, en curso" },
+    { title: "Formación militar", detail: "Bolivia, 2025" },
+    { title: "Curso de atención al cliente", detail: "Mx Collection, may. – ago. 2026" },
   ],
   experience: [
     {

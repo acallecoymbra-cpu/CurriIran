@@ -1,162 +1,49 @@
-import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Download, Mail, MapPin, Phone } from "lucide-react";
-import heroBackground from "@/assets/hero-bg.jpg";
+import { Download, Phone } from "lucide-react";
+import townSmall from "@/assets/corocoro-960.webp";
+import town from "@/assets/corocoro-1920.webp";
 import profileImage from "@/assets/profile.jpg";
-import downloadCV from "@/files/cv.pdf";
-import { cv, mailto } from "@/data/cv";
+import cvFile from "@/files/cv.pdf";
+import { cv } from "@/data/cv";
 
-export const Hero = () => {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left - rect.width / 2) / 20;
-    const y = (e.clientY - rect.top - rect.height / 2) / 20;
-    setMousePosition({ x, y });
-  };
-
-  const handleMouseLeave = () => {
-    setMousePosition({ x: 0, y: 0 });
-  };
-
-  const handleDownload = () => {
-    const link = document.createElement("a");
-    link.href = downloadCV;
-    link.download = "CV_Rob_Iran_Calle_Coymbra.pdf";
-    link.click();
-  };
-
-  const handleMail = () => {
-    window.location.href = mailto;
-  };
-
-  return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-24">
-      {/* Animated Background */}
-      <div
-        className="absolute inset-0 opacity-20"
-        style={{
-          backgroundImage: `url(${heroBackground})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
+export const Hero = () => (
+  <section className="hero" id="inicio">
+    <div className="hero-scene">
+      <img
+        src={town}
+        srcSet={`${townSmall} 960w, ${town} 1920w`}
+        sizes="(min-width: 1024px) 100vw, 170vw"
+        width={1920}
+        height={1339}
+        alt="Vista de Corocoro entre cerros rojizos, con las torres de la mina"
       />
+      <h1 className="hero-name">
+        <span>{cv.firstName}</span> <span>{cv.lastName}</span>
+      </h1>
+      <p className="hero-place">Corocoro, La Paz: tierra de cobre</p>
+    </div>
 
-      {/* Parallax Layers */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div
-          className="absolute top-20 left-20 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-pulse-glow"
-          style={{
-            transform: `translate(${mousePosition.x * 0.5}px, ${mousePosition.y * 0.5}px)`,
-            transition: "transform 0.3s ease-out"
-          }}
-        />
-        <div
-          className="absolute bottom-20 right-20 w-96 h-96 bg-secondary/20 rounded-full blur-3xl animate-pulse-glow"
-          style={{
-            transform: `translate(${mousePosition.x * -0.5}px, ${mousePosition.y * -0.5}px)`,
-            transition: "transform 0.3s ease-out"
-          }}
-        />
+    <div className="hero-band">
+      <img
+        className="hero-photo"
+        src={profileImage}
+        width={800}
+        height={800}
+        alt={`Foto de ${cv.firstName} ${cv.lastName}`}
+      />
+      <div className="hero-copy">
+        <p className="hero-role">{cv.role}</p>
+        <p className="hero-summary">{cv.summary}</p>
       </div>
-
-      {/* Hero Content */}
-      <div className={`relative z-10 max-w-6xl mx-auto px-6 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          {/* Text Content */}
-          <div className="space-y-6 animate-slide-in-left">
-            <div className="space-y-2">
-              <p className="text-primary text-lg font-medium">Hola, soy</p>
-              <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
-                <span className="gradient-text text-glow-intense">
-                  {cv.firstName}
-                  <br />
-                  {cv.lastName}
-                </span>
-              </h1>
-              <h2 className="text-2xl md:text-3xl font-semibold text-muted-foreground">
-                {cv.role}
-              </h2>
-            </div>
-
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              {cv.summary}
-            </p>
-
-            <div className="flex flex-wrap gap-4">
-              <Button
-                size="lg"
-                className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-lg shadow-primary/50 hover:shadow-primary/80 transition-all"
-                onClick={() => { handleDownload() }}
-              >
-                <Download className="mr-2 h-5 w-5" />
-                Descargar CV
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-primary/50 hover:bg-primary/10 hover:border-primary"
-                onClick={()=>handleMail()}
-              >
-                <Mail className="mr-2 h-5 w-5" />
-                Escribirme
-              </Button>
-            </div>
-
-            {/* Datos rápidos */}
-            <div className="flex flex-wrap gap-x-6 gap-y-3 pt-4 text-muted-foreground">
-              <a href={cv.phoneHref} className="flex items-center gap-2 hover:text-primary transition-colors">
-                <Phone className="h-5 w-5 text-primary" />
-                {cv.phone}
-              </a>
-              <span className="flex items-center gap-2">
-                <MapPin className="h-5 w-5 text-primary" />
-                {cv.location}
-              </span>
-            </div>
-          </div>
-
-          {/* 3D Tilt Card with Profile */}
-          <div
-            className="relative animate-slide-in-right"
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-          >
-            <div
-              className="relative p-8 rounded-3xl bg-gradient-to-br from-card/50 to-card/30 backdrop-blur-xl border border-primary/30 card-glow transition-transform duration-300 ease-out"
-              style={{
-                transform: `perspective(1000px) rotateY(${mousePosition.x * 0.5}deg) rotateX(${mousePosition.y * -0.5}deg)`,
-              }}
-            >
-              <div className="relative">
-                {/* Floating Elements */}
-                <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br from-primary to-secondary rounded-2xl animate-float shadow-lg shadow-primary/50" />
-                <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-gradient-to-br from-secondary to-accent rounded-2xl animate-float shadow-lg shadow-secondary/50"
-                  style={{ animationDelay: "1s" }}
-                />
-                <img
-                  src={profileImage}
-                  alt={`Foto de ${cv.firstName} ${cv.lastName}`}
-                  className="relative w-full rounded-2xl shadow-2xl"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
+      <div className="actions">
+        <a className="button button-primary" href={cv.phoneHref}>
+          <Phone aria-hidden="true" />
+          Llamar al {cv.phone}
+        </a>
+        <a className="button button-quiet" href={cvFile} download="CV_Rob_Iran_Calle_Coymbra.pdf">
+          <Download aria-hidden="true" />
+          Descargar CV
+        </a>
       </div>
-
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
-        <div className="w-6 h-10 rounded-full border-2 border-primary/50 flex justify-center p-2">
-          <div className="w-1 h-3 bg-primary rounded-full animate-pulse" />
-        </div>
-      </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);

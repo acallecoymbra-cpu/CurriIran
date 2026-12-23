@@ -12,9 +12,9 @@ npm run build    # versión de producción en dist/
 
 ## Dónde editar
 
-- Datos personales, experiencia y habilidades blandas: `src/data/cv.ts`
-- Formación: `src/components/Education.tsx`
-- Conocimientos técnicos: `src/components/Skills.tsx`
+- Todos los textos y datos: `src/data/cv.ts`
+- Colores y estilos: `src/index.css`
+- Fotos de Corocoro y sus licencias: `src/assets/CREDITOS.md`
 - Foto: `src/assets/profile.jpg`
 - CV descargable: `src/files/cv.pdf`
 
