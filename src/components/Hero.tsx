@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Download, Github, Linkedin, Mail } from "lucide-react";
+import { Download, Mail, MapPin, Phone } from "lucide-react";
 import heroBackground from "@/assets/hero-bg.jpg";
 import profileImage from "@/assets/profile.jpg";
 import downloadCV from "@/files/cv.pdf";
+import { cv, mailto } from "@/data/cv";
 
 export const Hero = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -27,16 +28,16 @@ export const Hero = () => {
   const handleDownload = () => {
     const link = document.createElement("a");
     link.href = downloadCV;
-    link.download = "cv.pdf";
+    link.download = "CV_Rob_Iran_Calle_Coymbra.pdf";
     link.click();
   };
 
   const handleMail = () => {
-    window.location.href = "mailto:alex@example.com";
+    window.location.href = mailto;
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-24">
       {/* Animated Background */}
       <div
         className="absolute inset-0 opacity-20"
@@ -71,18 +72,21 @@ export const Hero = () => {
           {/* Text Content */}
           <div className="space-y-6 animate-slide-in-left">
             <div className="space-y-2">
-              <p className="text-primary text-lg font-medium">Hello, I'm</p>
-              <h1 className="text-5xl md:text-7xl font-bold">
-                <span className="gradient-text text-glow-intense">Alex Chen</span>
+              <p className="text-primary text-lg font-medium">Hola, soy</p>
+              <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
+                <span className="gradient-text text-glow-intense">
+                  {cv.firstName}
+                  <br />
+                  {cv.lastName}
+                </span>
               </h1>
-              <h2 className="text-3xl md:text-4xl font-semibold text-muted-foreground">
-                Full Stack Developer
+              <h2 className="text-2xl md:text-3xl font-semibold text-muted-foreground">
+                {cv.role}
               </h2>
             </div>
 
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Crafting innovative digital experiences with cutting-edge technologies.
-              Specialized in React, Node.js, and cloud architecture.
+              {cv.summary}
             </p>
 
             <div className="flex flex-wrap gap-4">
@@ -92,7 +96,7 @@ export const Hero = () => {
                 onClick={() => { handleDownload() }}
               >
                 <Download className="mr-2 h-5 w-5" />
-                Download CV
+                Descargar CV
               </Button>
               <Button
                 size="lg"
@@ -101,34 +105,20 @@ export const Hero = () => {
                 onClick={()=>handleMail()}
               >
                 <Mail className="mr-2 h-5 w-5" />
-                Contact Me
+                Escribirme
               </Button>
             </div>
 
-            {/* Social Links */}
-            <div className="flex gap-4 pt-4">
-              <a
-                href="https://github.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-card border border-border hover:border-primary hover:bg-primary/10 transition-all hover:scale-110"
-              >
-                <Github className="h-6 w-6" />
+            {/* Datos rápidos */}
+            <div className="flex flex-wrap gap-x-6 gap-y-3 pt-4 text-muted-foreground">
+              <a href={cv.phoneHref} className="flex items-center gap-2 hover:text-primary transition-colors">
+                <Phone className="h-5 w-5 text-primary" />
+                {cv.phone}
               </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-card border border-border hover:border-primary hover:bg-primary/10 transition-all hover:scale-110"
-              >
-                <Linkedin className="h-6 w-6" />
-              </a>
-              <a
-                href="mailto:alex@example.com"
-                className="p-3 rounded-full bg-card border border-border hover:border-primary hover:bg-primary/10 transition-all hover:scale-110"
-              >
-                <Mail className="h-6 w-6" />
-              </a>
+              <span className="flex items-center gap-2">
+                <MapPin className="h-5 w-5 text-primary" />
+                {cv.location}
+              </span>
             </div>
           </div>
 
@@ -145,26 +135,26 @@ export const Hero = () => {
               }}
             >
               <div className="relative">
-                <img
-                  src={profileImage}
-                  alt="Alex Chen"
-                  className="w-full rounded-2xl shadow-2xl"
-                />
                 {/* Floating Elements */}
                 <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br from-primary to-secondary rounded-2xl animate-float shadow-lg shadow-primary/50" />
                 <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-gradient-to-br from-secondary to-accent rounded-2xl animate-float shadow-lg shadow-secondary/50"
                   style={{ animationDelay: "1s" }}
                 />
+                <img
+                  src={profileImage}
+                  alt={`Foto de ${cv.firstName} ${cv.lastName}`}
+                  className="relative w-full rounded-2xl shadow-2xl"
+                />
               </div>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <div className="w-6 h-10 rounded-full border-2 border-primary/50 flex justify-center p-2">
-            <div className="w-1 h-3 bg-primary rounded-full animate-pulse" />
-          </div>
+      {/* Scroll Indicator */}
+      <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <div className="w-6 h-10 rounded-full border-2 border-primary/50 flex justify-center p-2">
+          <div className="w-1 h-3 bg-primary rounded-full animate-pulse" />
         </div>
       </div>
     </section>

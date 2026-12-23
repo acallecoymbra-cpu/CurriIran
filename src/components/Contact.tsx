@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
-import { toast } from "sonner";
+import { cv, mailto } from "@/data/cv";
 
 export const Contact = () => {
   const [formData, setFormData] = useState({
@@ -14,8 +14,12 @@ export const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success("Message sent successfully! I'll get back to you soon.");
-    setFormData({ name: "", email: "", message: "" });
+    // Sin servidor: abre el programa de correo del visitante con el mensaje ya escrito.
+    const subject = encodeURIComponent(`Contacto desde tu CV web: ${formData.name}`);
+    const body = encodeURIComponent(
+      `${formData.message}\n\n${formData.name}\n${formData.email}`
+    );
+    window.location.href = `${mailto}?subject=${subject}&body=${body}`;
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -29,11 +33,11 @@ export const Contact = () => {
     <section id="contact" className="py-20 px-6 relative">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-5xl font-bold mb-4">
-            <span className="gradient-text text-glow">Get In Touch</span>
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 pb-1">
+            <span className="gradient-text text-glow">Contacto</span>
           </h2>
           <p className="text-muted-foreground text-lg">
-            Let's discuss your next project or opportunity
+            Disponibilidad inmediata
           </p>
         </div>
 
@@ -42,11 +46,10 @@ export const Contact = () => {
           <div className="space-y-8">
             <div className="animate-slide-in-left">
               <h3 className="text-2xl font-bold mb-6 text-foreground">
-                Let's Connect
+                Hablemos
               </h3>
               <p className="text-muted-foreground mb-8 leading-relaxed">
-                I'm always interested in hearing about new projects and opportunities. 
-                Whether you have a question or just want to say hi, feel free to reach out!
+                Si buscas soporte técnico o tienes una oportunidad de trabajo, escríbeme o llámame.
               </p>
 
               <div className="space-y-6">
@@ -55,12 +58,12 @@ export const Contact = () => {
                     <Mail className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground mb-1">Email</p>
+                    <p className="text-sm text-muted-foreground mb-1">Correo</p>
                     <a 
-                      href="mailto:alex@example.com" 
-                      className="text-foreground hover:text-primary transition-colors font-medium"
+                      href={mailto} 
+                      className="text-foreground hover:text-primary transition-colors font-medium text-sm sm:text-base break-all"
                     >
-                      alex@example.com
+                      {cv.email}
                     </a>
                   </div>
                 </div>
@@ -70,12 +73,12 @@ export const Contact = () => {
                     <Phone className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground mb-1">Phone</p>
+                    <p className="text-sm text-muted-foreground mb-1">Teléfono</p>
                     <a 
-                      href="tel:+1*********" 
-                      className="text-foreground hover:text-primary transition-colors font-medium"
+                      href={cv.phoneHref} 
+                      className="text-foreground hover:text-primary transition-colors font-medium text-sm sm:text-base break-all"
                     >
-                      +1 (***) ***-***
+                      {cv.phone}
                     </a>
                   </div>
                 </div>
@@ -85,9 +88,9 @@ export const Contact = () => {
                     <MapPin className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground mb-1">Location</p>
+                    <p className="text-sm text-muted-foreground mb-1">Ubicación</p>
                     <p className="text-foreground font-medium">
-                      San Francisco, CA
+                      {cv.location}
                     </p>
                   </div>
                 </div>
@@ -101,7 +104,7 @@ export const Contact = () => {
               <div className="p-8 rounded-2xl bg-gradient-to-br from-card/50 to-card/30 backdrop-blur-xl border border-primary/30 card-glow space-y-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium mb-2 text-foreground">
-                    Your Name
+                    Tu nombre
                   </label>
                   <Input
                     id="name"
@@ -109,14 +112,14 @@ export const Contact = () => {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    placeholder="John Doe"
+                    placeholder="Nombre y apellido"
                     className="bg-background/50 border-primary/30 focus:border-primary"
                   />
                 </div>
 
                 <div>
                   <label htmlFor="email" className="block text-sm font-medium mb-2 text-foreground">
-                    Email Address
+                    Tu correo
                   </label>
                   <Input
                     id="email"
@@ -125,14 +128,14 @@ export const Contact = () => {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    placeholder="john@example.com"
+                    placeholder="nombre@correo.com"
                     className="bg-background/50 border-primary/30 focus:border-primary"
                   />
                 </div>
 
                 <div>
                   <label htmlFor="message" className="block text-sm font-medium mb-2 text-foreground">
-                    Message
+                    Mensaje
                   </label>
                   <Textarea
                     id="message"
@@ -140,7 +143,7 @@ export const Contact = () => {
                     value={formData.message}
                     onChange={handleChange}
                     required
-                    placeholder="Tell me about your project..."
+                    placeholder="¿En qué puedo ayudarte?"
                     rows={6}
                     className="bg-background/50 border-primary/30 focus:border-primary resize-none"
                   />
@@ -152,7 +155,7 @@ export const Contact = () => {
                   className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-lg shadow-primary/50 hover:shadow-primary/80 transition-all"
                 >
                   <Send className="mr-2 h-5 w-5" />
-                  Send Message
+                  Escribir correo
                 </Button>
               </div>
             </form>
