@@ -20,6 +20,8 @@ Cada cambio en `main` se publica solo en https://acallecoymbra-cpu.github.io/Cur
 - Colores y estilos: `src/index.css`
 - Fotos de Corocoro y sus licencias: `src/assets/CREDITOS.md`
 - Foto: `src/assets/profile.jpg`
+- Sistema de diseño: `DESIGN.md`
+- Imagen al compartir el enlace: `public/og.jpg`
 - CV descargable: `src/files/cv.pdf`
 
 ## Créditos

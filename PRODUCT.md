@@ -30,4 +30,4 @@ Conocimiento técnico en computadoras explicado con paciencia y claridad, con or
 
 ## Brand Commitments
 - Tema fijado por el usuario: Corocoro, ciudad minera de cobre (provincia Pacajes, La Paz, Bolivia).
-- La página no afirma que Rob Iran viva o trabaje en Corocoro mientras el usuario no lo confirme como dato del CV.
+- El usuario confirmó que Rob Iran está disponible para trabajar en Corocoro. Su residencia sigue siendo Santa Cruz de la Sierra.

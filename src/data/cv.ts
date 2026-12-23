@@ -11,7 +11,7 @@ export const cv = {
   phone: "+591 69099588",
   phoneHref: "tel:+59169099588",
   location: "Santa Cruz de la Sierra, Bolivia",
-  availability: "Inmediata",
+  availability: "Inmediata, también para trabajar en Corocoro, La Paz",
   languages: "Español (nativo), inglés (básico)",
   ai: "ChatGPT y Gemini",
   softSkills: [

@@ -1,4 +1,6 @@
-import tower from "@/assets/castillete.webp";
+import towerSmall from "@/assets/castillete-960.webp";
+import tower from "@/assets/castillete-1920.webp";
+import { SectionHeading } from "@/components/SectionHeading";
 import { cv } from "@/data/cv";
 
 const facts = [
@@ -16,34 +18,34 @@ const softSkills = cv.softSkills
 
 export const About = () => (
   <section id="sobre-mi" className="about">
-    <img
-      className="about-photo"
-      src={tower}
-      width={1100}
-      height={1280}
-      loading="lazy"
-      alt="Castillete de la mina de Corocoro bajo un cielo nublado"
-    />
-    <div className="section">
-      <h2 className="sr-only">Sobre mí</h2>
-      <p className="statement">{cv.approach}</p>
-      <div className="about-details">
-        <div>
-          <h3>Habilidades blandas</h3>
-          <p className="soft-skills">{softSkills}.</p>
-        </div>
-        <div>
-          <h3>Datos</h3>
-          <dl className="facts">
-            {facts.map((fact) => (
-              <div key={fact.label}>
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+    <div className="sec about-copy">
+      <SectionHeading label="Sobre mí" title={cv.approach} />
+      <div className="row" data-fx="up">
+        <h3>Habilidades blandas</h3>
+        <p className="skills">{softSkills}.</p>
       </div>
+      <div className="row" data-fx="up">
+        <h3>Datos</h3>
+        <dl className="facts">
+          {facts.map((fact) => (
+            <div key={fact.label}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+    <div className="about-photo">
+      <img
+        src={tower}
+        srcSet={`${towerSmall} 960w, ${tower} 1920w`}
+        sizes="(min-width: 1240px) 95vw, 100vw"
+        width={1920}
+        height={1440}
+        loading="lazy"
+        alt="Castillete de la mina de Corocoro bajo un cielo nublado"
+      />
     </div>
   </section>
 );

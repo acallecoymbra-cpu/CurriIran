@@ -1,46 +1,62 @@
-import { useState } from "react";
-import { cv } from "@/data/cv";
+import { useEffect, useRef, useState } from "react";
+import { Menu, X } from "lucide-react";
+import { Brand } from "@/components/Brand";
+import { sections } from "@/data/sections";
+import { useActiveSection } from "@/hooks/use-active-section";
 
-const navItems = [
-  { label: "Conocimientos", href: "#conocimientos" },
-  { label: "Sobre mí", href: "#sobre-mi" },
-  { label: "Experiencia", href: "#experiencia" },
-  { label: "Contacto", href: "#contacto" },
-];
+const ids = sections.map((section) => section.id);
 
 export const Navigation = () => {
   const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const active = useActiveSection(ids);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <header className="site-header">
-      <a href="#inicio" className="site-name">
-        {cv.firstName} {cv.lastName}
-      </a>
+    <header className="head" data-solid={scrolled || open}>
+      <Brand />
       <button
+        ref={button}
         type="button"
-        className="menu-button"
+        className="menu"
+        aria-label={open ? "Cerrar menú" : "Abrir menú"}
         aria-expanded={open}
         aria-controls="menu"
         onClick={() => setOpen(!open)}
       >
-        {open ? "Cerrar" : "Menú"}
+        {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
       </button>
-      <nav id="menu" aria-label="Secciones" data-open={open}>
-        {navItems.map((item) => (
-          <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
-            {item.label}
+      <nav id="menu" aria-label="Principal" className={open ? "open" : undefined}>
+        {sections.map(({ id, label }) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            aria-current={active === id ? "location" : undefined}
+            onClick={() => setOpen(false)}
+          >
+            {label}
           </a>
         ))}
       </nav>
-      {/* Andarivel: la vagoneta avanza por el cable según el scroll (solo CSS). */}
-      <div className="ropeway" aria-hidden="true">
-        <svg className="bucket" viewBox="0 0 34 30" width="34" height="30">
-          <path d="M9 3.5h16M17 3.5c6 3 6 8 0 10.5M7 18c0-5.5 20-5.5 20 0" fill="none" />
-          <circle cx="10" cy="3" r="2.2" />
-          <circle cx="24" cy="3" r="2.2" />
-          <path d="M5 18h24l-3 9H8z" />
-        </svg>
-      </div>
+      <span className="progress" aria-hidden="true" />
     </header>
   );
 };
